@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .popup {
+            display: none;
+            position: fixed;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            width: 300px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .popup button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Campus Well - AI Stress & Wellness Analyzer</header>
+
+<nav>
+    <a href="index.html"><button>Home</button></a>
+    <a href="profile.html"><button>Profile</button></a>
+    <a href="test.html"><button>Test</button></a>
+    <a href="schedule.html"><button>Schedule</button></a>
+    <a href="suggestion.html"><button>Suggestions</button></a>
+    <a href="activities.html"><button>Activities</button></a> 
+</nav>
+
+<div class="page">
+    <div class="card">
+        <h2>Profile</h2>
+
+        <input type="text" id="name" placeholder="Name" required>
+        <input type="number" id="age" placeholder="Age" required>
+
+        <select id="role">
+            <option>Student</option>
+        </select>
+
+        <button class="main-btn" onclick="registerUser()">Register</button>
+    </div>
+</div>
+
+<!-- Popup Message -->
+<div class="popup" id="successPopup">
+    <h3>✅ Registration Successfully Completed!</h3>
+    <button onclick="goNext()">OK</button>
+</div>
+   
+<script>
+function registerUser() {
+
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let role = document.getElementById("role").value;
+
+    if (name === "" || age === "") {
+        alert("Please fill all details!");
+        return;
+    }
+
+    // Save role
+    localStorage.setItem("userRole", role);
+
+    // Show popup
+    document.getElementById("successPopup").style.display = "block";
+}
+
+function goNext() {
+
+    let role = localStorage.getItem("userRole");
+
+    if (role === "Student") {
+        window.location.href = "test.html";
+    } 
+    else if (role === "Lecturer") {
+        window.location.href = "faculty.html";
+    }
+}
+</script>
+
+</body>
+</html>

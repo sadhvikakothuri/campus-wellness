@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Schedule Comparison</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f7fb;
+            text-align:center;
+        }
+        .container{
+            width:700px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            margin-top:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px gray;
+        }
+        input{
+            padding:6px;
+            margin:5px;
+            width:200px;
+        }
+        button{
+            padding:8px 15px;
+            background:#0066cc;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+        .chart-container{
+            width:400px;
+            margin:auto;
+            margin-top:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Faculty Workload Comparison</h2>
+<h3 id="welcome"></h3>
+
+<hr>
+
+<h3>Enter Weekly Teaching Hours</h3>
+
+<p><b>Before Using Schedule System</b></p>
+<input type="number" id="beforeHours" placeholder="Previous Weekly Hours">
+
+<p><b>After Using Schedule System</b></p>
+<input type="number" id="afterHours" placeholder="Current Weekly Hours">
+
+<br><br>
+<button onclick="compareSchedule()">Compare</button>
+
+<hr>
+
+<h3>Comparison Result</h3>
+
+<p id="result" style="font-weight:bold;"></p>
+<p id="impact" style="color:red;"></p>
+
+<div class="chart-container">
+    <canvas id="barChart"></canvas>
+</div>
+
+</div>
+
+<script>
+
+let barChart;
+
+// Display faculty name
+window.onload = function(){
+    let name = localStorage.getItem("userName");
+    if(name){
+        document.getElementById("welcome").innerHTML =
+        "Welcome, " + name;
+    }
+}
+
+function compareSchedule(){
+
+    let before = parseInt(document.getElementById("beforeHours").value);
+    let after = parseInt(document.getElementById("afterHours").value);
+
+    if(isNaN(before) || isNaN(after)){
+        alert("Please enter both values!");
+        return;
+    }
+
+    let difference = before - after;
+    let message = "";
+
+    if(difference > 0){
+        message = "Workload Reduced by " + difference + 
+        " hours. Stress likely decreased.";
+    }
+    else if(difference < 0){
+        message = "Workload Increased by " + Math.abs(difference) + 
+        " hours. Stress may increase.";
+    }
+    else{
+        message = "No change in workload.";
+    }
+
+    document.getElementById("result").innerHTML =
+    "Previous Hours: " + before + 
+    " | Current Hours: " + after;
+
+    document.getElementById("impact").innerHTML = message;
+
+    // Create Bar Chart
+    if(barChart) barChart.destroy();
+
+    barChart = new Chart(document.getElementById("barChart"),{
+        type:'bar',
+        data:{
+            labels:["Before","After"],
+            datasets:[{
+                label:"Weekly Teaching Hours",
+                data:[before, after]
+            }]
+        },
+        options:{
+            responsive:true
+        }
+    });
+
+}
+
+</script>
+ <a href="suggestionl.html"><button>Next</button></a>
+</body>
+</html>

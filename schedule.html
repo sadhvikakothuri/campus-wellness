@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Advanced Student Wellness Analyzer</title>
+<link rel="stylesheet" href="style.css">
+<header>Campus Well - AI Stress & Wellness Analyzer</header>
+
+<nav>
+    <a href="index.html"><button>Home</button></a>
+    <a href="profile.html"><button>Profile</button></a>
+    <a href="test.html"><button>Test</button></a>
+    <a href="schedule.html"><button>Schedule</button></a>
+    <a href="suggestion.html"><button>Suggestions</button></a>
+    <a href="activities.html"><button>Activities</button></a> 
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    font-family: Arial;
+    background:#eef2f7;
+    text-align:center;
+}
+.container{
+    width:900px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    margin-top:30px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px gray;
+}
+input{
+    padding:6px;
+    margin:5px;
+    width:150px;
+}
+button{
+    padding:8px 15px;
+    background:#0066cc;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+.result-box{
+    margin-top:20px;
+    padding:15px;
+    background:#f9f9f9;
+    border-radius:8px;
+}
+.chart-container{
+    width:400px;
+    margin:auto;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Wellness & Smart Schedule Analyzer</h2>
+<h3 id="welcome"></h3>
+
+<hr>
+
+<h3>Enter Daily Activity Hours</h3>
+
+<input type="number" id="study" placeholder="Study Hours">
+<input type="number" id="screen" placeholder="Screen Time">
+<input type="number" id="reading" placeholder="Reading">
+<input type="number" id="exercise" placeholder="Exercise">
+<input type="number" id="sleep" placeholder="Sleep">
+<input type="number" id="exam" placeholder="Exam">
+<input type="number" id="leisure" placeholder="Leisure">
+
+<br><br>
+<button onclick="analyzeWellness()">Analyze Wellness</button>
+
+<div class="result-box">
+    <p id="productivity"></p>
+    <p id="stressLevel"></p>
+    <p id="sleepQuality"></p>
+    <p id="suggestion"></p>
+</div>
+
+<div class="chart-container">
+    <canvas id="pieChart"></canvas>
+</div>
+
+</div>
+<a href="test.html"><button>Back</button></a>
+ <a href="suggestion.html"><button>Next</button></a>
+<script>
+
+let pieChart;
+
+window.onload = function(){
+    let name = localStorage.getItem("userName");
+    if(name){
+        document.getElementById("welcome").innerHTML =
+        "Welcome, " + name;
+    }
+}
+
+function analyzeWellness(){
+
+    let study = num("study");
+    let screen = num("screen");
+    let reading = num("reading");
+    let exercise = num("exercise");
+    let sleep = num("sleep");
+    let assignment = num("exam");
+    let leisure = num("leisure");
+
+    if(isNaN(study) || isNaN(screen)){
+        alert("Please enter required values!");
+        return;
+    }
+
+    let productive = study + reading + exam;
+    let total = study + screen + reading + exercise + sleep + exam + leisure;
+
+    let productivityScore = ((productive / 24) * 100).toFixed(1);
+
+    // Stress calculation formula
+    let stressScore = (screen * 2) - (exercise * 1.5) - (sleep * 1);
+
+    let stressMessage = "";
+    if(stressScore > 8){
+        stressMessage = "High Stress Risk ⚠";
+    }else if(stressScore > 3){
+        stressMessage = "Moderate Stress";
+    }else{
+        stressMessage = "Low Stress ✅";
+    }
+
+    // Sleep Quality
+    let sleepMsg = "";
+    if(sleep < 6){
+        sleepMsg = "Poor Sleep Quality ⚠";
+    }else if(sleep <= 8){
+        sleepMsg = "Healthy Sleep Level ✅";
+    }else{
+        sleepMsg = "Oversleeping Detected";
+    }
+
+    // Suggestions
+    let suggestion = "";
+    if(screen > 6){
+        suggestion += "Reduce screen time. ";
+    }
+    if(exercise < 1){
+        suggestion += "Add physical activity. ";
+    }
+    if(sleep < 6){
+        suggestion += "Improve sleep duration. ";
+    }
+    if(productive < 4){
+        suggestion += "Increase study focus. ";
+    }
+
+    document.getElementById("productivity").innerHTML =
+        "Productivity Score: " + productivityScore + "%";
+
+    document.getElementById("stressLevel").innerHTML =
+        "Stress Indicator: " + stressMessage;
+
+    document.getElementById("sleepQuality").innerHTML =
+        "Sleep Analysis: " + sleepMsg;
+
+    document.getElementById("suggestion").innerHTML =
+        "Smart Suggestions: " + suggestion;
+
+    updatePieChart(study,screen,reading,exercise,sleep,exam,leisure);
+}
+
+function num(id){
+    return parseFloat(document.getElementById(id).value) || 0;
+}
+
+function updatePieChart(study,screen,reading,exercise,sleep,exam,leisure){
+
+    if(pieChart) pieChart.destroy();
+
+    pieChart = new Chart(document.getElementById("pieChart"),{
+        type:'pie',
+        data:{
+            labels:[
+                "Study","Screen","Reading",
+                "Exercise","Sleep","Exam","Leisure"
+            ],
+            datasets:[{
+                data:[
+                    study,screen,reading,
+                    exercise,sleep,exam,leisure
+                ]
+            }]
+        },
+        options:{
+            responsive:true
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stress Test</title>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{
+            background: linear-gradient(to right, #e3f2fd, #fce4ec);
+            font-family: Arial;
+            margin:0;
+            text-align:center;
+        }
+
+        
+
+
+        .card{
+            background:white;
+            width:85%;
+            margin:30px auto;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        input{
+            width:60px;
+            padding:5px;
+        }
+
+        .main-btn{
+            padding:10px 25px;
+            background:#4caf50;
+            color:white;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            margin-top:15px;
+        }
+
+        .main-btn:hover{
+            background:#388e3c;
+        }
+
+        .result-box{
+            margin-top:20px;
+            font-size:18px;
+            font-weight:bold;
+        }
+
+        /* Smaller Bar Chart */
+        .bar-container{
+            width:60%;
+            margin:30px auto;
+        }
+
+        #barChart{
+            height:250px !important;
+        }
+
+        /* Weekly Line Chart */
+        .line-container{
+            width:75%;
+            margin:30px auto;
+        }
+
+        /* Smaller Improvement Pie Chart */
+        .improve-container{
+            width:250px;
+            margin:30px auto;
+        }
+
+        #improvementChart{
+            height:200px !important;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px;
+        }
+body{
+    font-family: Arial,sans-serif;
+    margin:0;
+    background:#f4f7fb;
+}
+
+header{
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:24px;
+}
+   display:flex;
+    justify-content:center;
+    background:#34495e;
+}
+
+nav a{
+    text-decoration:none;
+}
+
+nav button{
+    background:none;
+    border:none;
+    color:white;
+    padding:14px 20px;
+    cursor:pointer;
+    font-size:16px;
+    
+}
+
+nav button:hover{
+    background:#2c3e50;
+}
+
+   nav{
+    display:flex;
+    justify-content:center;
+    background:#34495e;
+}   
+    </style>
+</head>
+
+<body onload="loadQuestions()">
+<header>Campus Well - AI Stress & Wellness Analyzer</header>
+
+<nav>
+    <a href="index.html"><button>Home</button></a>
+    <a href="profile.html"><button>Profile</button></a>
+    <a href="test.html"><button>Test</button></a>
+    <a href="schedule.html"><button>Schedule</button></a>
+    <a href="suggestion.html"><button>Suggestions</button></a>
+    <a href="activities.html"><button>Activities</button></a> 
+</nav>
+<div class="card">
+
+    <h2>Stress Test (Rate 1-5)</h2>
+
+    <div id="questions"></div>
+
+    <button class="main-btn" onclick="calculateStress()">Submit Test</button>
+
+    <div class="result-box">
+        <div id="currentStress"></div>
+        <div id="previousStress"></div>
+        <div id="comparison"></div>
+    </div>
+
+    <!-- Bar Chart -->
+    <div class="bar-container">
+        <canvas id="barChart"></canvas>
+    </div>
+
+    
+    <!-- Improvement Pie Chart -->
+    <div class="improve-container">
+        <canvas id="improvementChart"></canvas>
+    </div>
+
+</div>
+<a href = "index.html"><button class="main-btn">Home</button></a>
+<a href ="schedule.html"><button class="main-btn">Next</button></a>
+
+
+<script>
+
+let barChart, weeklyChart, improvementChart;
+
+function loadQuestions(){
+    let qDiv = document.getElementById("questions");
+
+    let questions = [
+        "I feel nervous or anxious.",
+        "I have trouble sleeping.",
+        "I feel academic/work pressure.",
+        "I feel emotionally overwhelmed."
+    ];
+
+    questions.forEach((q, index)=>{
+        qDiv.innerHTML += `<p>${q}</p>
+        <input type="number" min="1" max="5" id="q${index}" value="3"><br>`;
+    });
+}
+
+function calculateStress(){
+
+    let total = 0;
+    let values = [];
+
+    for(let i=0;i<4;i++){
+        let val = parseInt(document.getElementById("q"+i).value);
+        total += val;
+        values.push(val * 20);
+    }
+
+    let percentage = total * 5;
+
+    let levelText = "";
+    if(percentage <= 30){
+        levelText = "🟢 Low Stress 😊";
+    }
+    else if(percentage <= 60){
+        levelText = "🟡 Moderate Stress 😐";
+    }
+    else{
+        levelText = "🔴 High Stress 😫";
+    }
+
+    document.getElementById("currentStress").innerHTML =
+        "Current Stress Level: " + percentage + "%<br>" + levelText;
+
+    let previous = localStorage.getItem("previousStress");
+    let improvementValue = 0;
+
+    if(previous){
+
+        previous = parseInt(previous);
+
+        document.getElementById("previousStress").innerHTML =
+            "Previous Stress Level: " + previous + "%";
+
+        let diff = previous - percentage;
+
+        if(diff > 0){
+            document.getElementById("comparison").innerHTML =
+                "🎉 Stress Decreased by " + diff + "%";
+            improvementValue = diff;
+        } 
+        else if(diff < 0){
+            document.getElementById("comparison").innerHTML =
+                "⚠ Stress Increased by " + Math.abs(diff) + "%";
+            improvementValue = 0;
+        } 
+        else {
+            document.getElementById("comparison").innerHTML =
+                "No Change in Stress Level";
+        }
+
+    } else {
+        document.getElementById("previousStress").innerHTML =
+            "No Previous Record Found.";
+    }
+
+    localStorage.setItem("previousStress", percentage);
+
+    createBarChart(values);
+    createWeeklyChart(percentage);
+    createImprovementChart(improvementValue, percentage);
+}
+
+function createBarChart(values){
+
+    if(barChart) barChart.destroy();
+
+    barChart = new Chart(document.getElementById("barChart"), {
+        type: 'bar',
+        data: {
+            labels: ["Emotional", "Sleep", "Academic", "Mental"],
+            datasets: [{
+                label: "Stress Breakdown (%)",
+                data: values,
+                backgroundColor:["#f44336","#ff9800","#2196f3","#9c27b0"]
+            }]
+        },
+        options:{
+            responsive:true,
+            maintainAspectRatio:false
+        }
+    });
+}
+
+function createWeeklyChart(current){
+
+    if(weeklyChart) weeklyChart.destroy();
+
+    let weeklyData = [70, 65, 60, 55, 50, 45, current];
+
+    weeklyChart = new Chart(document.getElementById("weeklyChart"), {
+        type: 'line',
+        data: {
+            labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+            datasets:[{
+                label:"Weekly Stress Trend",
+                data:weeklyData,
+                borderColor:"#4caf50",
+                fill:false
+            }]
+        }
+    });
+}
+
+function createImprovementChart(improve, current){
+
+    if(improvementChart) improvementChart.destroy();
+
+    improvementChart = new Chart(document.getElementById("improvementChart"), {
+        type: 'pie',
+        data: {
+            labels: ["Improvement", "Current Stress"],
+            datasets: [{
+                data: [improve, current],
+                backgroundColor: ["#4caf50", "#f44336"]
+            }]
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complete Faculty Schedule</title>
+ <link rel="stylesheet" href="style.css">
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f7fb;
+            text-align:center;
+        }
+        .container{
+            width:900px;
+            margin:auto;
+            background:white;
+            padding:20px;
+            margin-top:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px gray;
+        }
+        input, select, textarea{
+            padding:6px;
+            margin:5px;
+            width:180px;
+        }
+        textarea{
+            width:200px;
+            height:40px;
+        }
+        button{
+            padding:8px 15px;
+            background:#0066cc;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+            font-size:14px;
+        }
+        th, td{
+            border:1px solid #ccc;
+            padding:6px;
+        }
+        th{
+            background:#0066cc;
+            color:white;
+        }
+        .delete-btn{
+            background:red;
+        }
+    </style>
+</head>
+
+<body>
+    <header>Campus Well - AI Stress & Wellness Analyzer</header>
+
+<nav>
+    <a href="index.html"><button>Home</button></a>
+    <a href="profile.html"><button>Profile</button></a>
+    <a href="test.html"><button>Test</button></a>
+    <a href="schedule.html"><button>Schedule</button></a>
+    <a href="suggestion.html"><button>Suggestions</button></a>
+    <a href="activities.html"><button>Activities</button></a> 
+</nav>
+
+<div class="container">
+
+<h2>Faculty Complete Schedule Management</h2>
+<h3 id="welcome"></h3>
+
+<hr>
+
+<h3>Add Schedule Details</h3>
+
+<input type="text" id="department" placeholder="Department">
+
+<select id="day">
+<option>Monday</option>
+<option>Tuesday</option>
+<option>Wednesday</option>
+<option>Thursday</option>
+<option>Friday</option>
+<option>Saturday</option>
+</select>
+
+<input type="time" id="startTime">
+<input type="time" id="endTime">
+
+<input type="text" id="subject" placeholder="Subject Name">
+<input type="text" id="semester" placeholder="Semester">
+
+<input type="text" id="classroom" placeholder="Classroom">
+<input type="text" id="faculty" placeholder="Faculty Name">
+
+<select id="type">
+<option>Lecture</option>
+<option>Lab</option>
+<option>Meeting</option>
+<option>Administrative Work</option>
+</select>
+
+<textarea id="notes" placeholder="Additional Notes"></textarea>
+
+<br><br>
+<button onclick="addSchedule()">Add Schedule</button>
+
+<hr>
+
+<h3>Faculty Schedule Output</h3>
+
+<table id="scheduleTable">
+<tr>
+<th>Faculty</th>
+<th>Department</th>
+<th>Day</th>
+<th>Time</th>
+<th>Subject</th>
+<th>Semester</th>
+<th>Room</th>
+<th>Type</th>
+<th>Notes</th>
+<th>Action</th>
+</tr>
+</table>
+
+</div>
+<a href="faculty.html"><button>Previous</button></a>
+<a href="faculty1.html"><button>Next</button></a>
+<script>
+
+// Display faculty name if stored (optional)
+window.onload = function(){
+    let name = localStorage.getItem("userName");
+    if(name){
+        document.getElementById("welcome").innerHTML =
+        "Welcome, " + name;
+    }
+}
+
+function addSchedule(){
+
+    // ✅ Take faculty from input box
+    let faculty = document.getElementById("faculty").value;
+
+    let dept = document.getElementById("department").value;
+    let day = document.getElementById("day").value;
+    let start = document.getElementById("startTime").value;
+    let end = document.getElementById("endTime").value;
+    let subject = document.getElementById("subject").value;
+    let sem = document.getElementById("semester").value;
+    let room = document.getElementById("classroom").value;
+    let type = document.getElementById("type").value;
+    let notes = document.getElementById("notes").value;
+
+    // ✅ Proper validation
+    if(faculty=="" || dept=="" || start=="" || end=="" || subject=="" || room==""){
+        alert("Please fill all required fields!");
+        return;
+    }
+
+    let table = document.getElementById("scheduleTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = faculty;
+    row.insertCell(1).innerHTML = dept;
+    row.insertCell(2).innerHTML = day;
+    row.insertCell(3).innerHTML = start + " - " + end;
+    row.insertCell(4).innerHTML = subject;
+    row.insertCell(5).innerHTML = sem;
+    row.insertCell(6).innerHTML = room;
+    row.insertCell(7).innerHTML = type;
+    row.insertCell(8).innerHTML = notes;
+
+    let deleteCell = row.insertCell(9);
+    deleteCell.innerHTML = "<button class='delete-btn' onclick='deleteRow(this)'>Delete</button>";
+
+    clearFields();
+}
+
+function deleteRow(btn){
+    let row = btn.parentNode.parentNode;
+    row.remove();
+}
+
+function clearFields(){
+    document.getElementById("faculty").value="";
+    document.getElementById("department").value="";
+    document.getElementById("startTime").value="";
+    document.getElementById("endTime").value="";
+    document.getElementById("subject").value="";
+    document.getElementById("semester").value="";
+    document.getElementById("classroom").value="";
+    document.getElementById("notes").value="";
+}
+
+</script>
+
+</body>
+</html>

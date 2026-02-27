@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Well - QR Scanner</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #2c3e50, #4ca1af);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            color:white;
+        }
+
+        .scanner-box{
+            background:white;
+            color:black;
+            padding:30px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+            width:300px;
+        }
+
+        .scanner-area{
+            position:relative;
+            width:220px;
+            height:220px;
+            margin:20px auto;
+            border:4px solid #2c3e50;
+            border-radius:10px;
+            overflow:hidden;
+        }
+
+        .scanner-area img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+        }
+
+        .scan-line{
+            position:absolute;
+            width:100%;
+            height:3px;
+            background:red;
+            animation:scan 2s infinite;
+        }
+
+        @keyframes scan{
+            0%{ top:0; }
+            50%{ top:200px; }
+            100%{ top:0; }
+        }
+
+        button{
+            padding:10px 20px;
+            background:#2c3e50;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#1a252f;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="scanner-box">
+    <h2>📷 Campus Well Scanner</h2>
+    <p>Scan the QR Code to Enter</p>
+
+    <div class="scanner-area">
+        <!-- Replace below image with your QR image -->
+        <img src="C:\Users\sravani\Desktop\pr\scannercampus.jpeg" alt="QR Code">
+        <div class="scan-line"></div>
+    </div>
+
+    <button onclick="enterSite()">Enter</button>
+</div>
+
+<script>
+function enterSite(){
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

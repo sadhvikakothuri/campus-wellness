@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Relax & Refresh</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f8ff;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .section {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 10px;
+            border: none;
+            background: #3498db;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .card {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: #3498db;
+            margin: 5px;
+            font-size: 30px;
+            color: white;
+            line-height: 60px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>🌈 Relax & Refresh Activities</h1>
+
+<!-- PUZZLE -->
+<div class="section">
+    <h2>🧩 Quick Puzzle</h2>
+    <p>What comes next? 2, 4, 8, 16, ?</p>
+    <button onclick="checkAnswer(32)">32</button>
+    <button onclick="checkAnswer(24)">24</button>
+    <button onclick="checkAnswer(18)">18</button>
+    <p id="puzzleResult"></p>
+</div>
+
+<!-- MUSIC -->
+<div class="section">
+    <h2>🎵 Relaxing Music</h2>
+    <audio controls>
+        <source src="C:\Users\sravani\Desktop\pr\audio.mp3.mpeg" type="audio/mp3">
+    </audio>
+</div>
+
+<!-- EXERCISE IMAGE -->
+<div class="section">
+    <h2>🏃 Quick Exercise</h2>
+
+    <a href="https://youtube.com/shorts/XtAGXBCUsyI?si=DHXujnCR5nqS3xUj" target="_blank">
+        <img src="C:\Users\sravani\Desktop\pr\image1.jpeg"
+             width="300"
+             style="border-radius:12px; cursor:pointer;">
+    </a>
+
+    <p>Click image to watch exercise on YouTube</p>
+</div>
+<!-- MEMORY GAME -->
+<div class="section">
+    <h2>🧠 Memory Game</h2>
+    <div id="gameBoard"></div>
+</div>
+
+<a href="index.html">
+    <button>⬅ Back to Home</button>
+</a>
+
+<script>
+/* PUZZLE */
+function checkAnswer(answer) {
+    if(answer === 32){
+        document.getElementById("puzzleResult").innerHTML = "✅ Correct!";
+    } else {
+        document.getElementById("puzzleResult").innerHTML = "❌ Try Again!";
+    }
+}
+
+/* MEMORY GAME */
+const emojis = ["🍎","🍎","🍌","🍌","🍇","🍇","🍉","🍉"];
+let shuffled = emojis.sort(() => 0.5 - Math.random());
+let first = null;
+let second = null;
+
+const board = document.getElementById("gameBoard");
+
+shuffled.forEach((emoji) => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.dataset.value = emoji;
+    card.innerHTML = "?";
+
+    card.onclick = function() {
+        if(card.innerHTML === "?"){
+            card.innerHTML = emoji;
+
+            if(!first){
+                first = card;
+            } else {
+                second = card;
+
+                if(first.dataset.value !== second.dataset.value){
+                    setTimeout(() => {
+                        first.innerHTML = "?";
+                        second.innerHTML = "?";
+                        first = null;
+                        second = null;
+                    }, 500);
+                } else {
+                    first = null;
+                    second = null;
+                }
+            }
+        }
+    };
+
+    board.appendChild(card);
+});
+</script>
+<script>
+const exercises = [
+    "https://images.unsplash.com/photo-1599058917212-d750089bc07e",
+    "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61",
+    "https://images.unsplash.com/photo-1517964603305-11c0f6f66012"
+];
+
+let currentExercise = 0;
+
+document.getElementById("exerciseImg").onclick = function() {
+    currentExercise++;
+    if (currentExercise >= exercises.length) {
+        currentExercise = 0;
+    }
+    document.getElementById("exerciseImg").src = exercises[currentExercise];
+};
+</script>
+
+</body>
+</html>

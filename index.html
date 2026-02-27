@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Well - Home</title>
+    <link rel="stylesheet" href="style.css">
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background-image: url("image.jpeg");
+    background-size: cover;
+    background-position: center;
+}
+
+header{
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:24px;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    background:#34495e;
+}
+
+nav a{
+    text-decoration:none;
+}
+
+nav button{
+    background:none;
+    border:none;
+    color:white;
+    padding:14px 20px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+nav button:hover{
+    background:#2c3e50;
+}
+
+.page{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.module-container{
+    display:flex;
+    gap:40px;
+}
+
+.card{
+    background:white;
+    width:300px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:15px;
+    color:#555;
+}
+
+.main-btn{
+    margin-top:15px;
+    padding:10px 25px;
+    background:#4caf50;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.main-btn:hover{
+    background:#388e3c;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>Campus Well - AI Stress & Wellness Analyzer</header>
+
+<nav>
+    <a href="index.html"><button>Home</button></a>
+    <a href="profile.html"><button>Profile</button></a>
+    <a href="test.html"><button>Test</button></a>
+    <a href="schedule.html"><button>Schedule</button></a>
+    <a href="suggestion.html"><button>Suggestions</button></a>
+    <a href="activities.html"><button>Activities</button></a> 
+</nav>
+<div class="page">
+    <div class="card">
+        <h2>Welcome</h2>
+        <p>This system analyzes stress level of Students and Lecturers and provides wellness suggestions.</p>
+    </div>
+</div>
+
+
+<div class="page">
+    <div class="module-container">
+
+        <!-- STUDENT MODULE -->
+        <div class="card">
+            <h2>🎓 Student</h2>
+        
+            <a href="profile.html">
+                <button class="main-btn">Enter as Student</button>
+            </a>
+        </div>
+
+        <!-- LECTURER MODULE -->
+        <div class="card">
+            <h2>👩‍🏫 Lecturer</h2>
+           
+            <a href="profile1.html">
+                <button class="main-btn">Enter as Lecturer</button>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
